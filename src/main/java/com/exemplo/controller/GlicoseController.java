@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.exemplo.model.;
-import com.exemplo.repository.ProdutoRepository;
+import com.exemplo.model.Glicose;
+import com.exemplo.repository.GlicoseRepository;
 
 @RestController
 @RequestMapping("/glicose")
@@ -26,7 +26,7 @@ public class GlicoseController {
 
     @PostMapping
     public Glicose criar(@RequestBody Glicose Glicose) {
-        return repository.save(glicose);
+        return repository.save(Glicose);
     }
 
     @GetMapping
@@ -41,8 +41,8 @@ public class GlicoseController {
 
     @PutMapping("/{id}")
     public Glicose atualizar(@PathVariable Long id, @RequestBody Glicose novoGlicose) {
-        return repository.findById(id).map(produto -> {
-            glicose.setUsuario(novoUsuario.getUsuario());
+        return repository.findById(id).map(glicose -> {
+            glicose.setUsuario(novoGlicose.getUsuario());
             glicose.setGlicose(novoGlicose.getGlicose());
             return repository.save(glicose);
         }).orElse(null);

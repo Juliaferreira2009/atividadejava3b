@@ -16,7 +16,7 @@ public class Glicose {
     public Glicose() {}
 
     public Glicose(String usuario, Double glicose){
-        this.usuario = usuario
+        this.usuario = usuario;
         this.glicose = glicose;
     }
 
@@ -26,6 +26,6 @@ public class Glicose {
     public Double getGlicose() {return glicose;}
 
     public void setId(Long id) {this.id = id;}
-    public void setUsuario(String nome) {this.nome = usuario;}
-    public void setGlicose(Double preco) {this.preco = glicose;}
+    public void setUsuario(String usuario) {this.usuario = usuario;}
+    public void setGlicose(Double glicose) {this.glicose= glicose;}
 }
